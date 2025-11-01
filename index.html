@@ -3,199 +3,299 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guia de Métodos String do Python</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Métodos de String do Python com Exemplos</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8faff; /* Light blue-gray background */
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
         }
-        .code-block {
-            background-color: #1f2937; /* Gray 800 */
-            color: #d1d5db; /* Gray 300 */
-            border-radius: 0.5rem;
-            padding: 1rem;
+        h1 {
+            color: #0056b3;
+            border-bottom: 2px solid #0056b3;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #c7254e;
+        }
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
             overflow-x: auto;
-            font-family: monospace;
+            white-space: pre-wrap;
         }
-        .text-python {
-            color: #3876af; /* Cor azul Python */
+        .output {
+            color: #a6e22e;
         }
     </style>
 </head>
-<body class="p-4 sm:p-8">
+<body>
 
-    <div class="max-w-4xl mx-auto">
-        <!-- HEADER / HERO SECTION -->
-        <header class="text-center mb-12 py-6 bg-white shadow-xl rounded-xl">
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-2">
-                🐍 Guia Definitivo: Métodos String Python
-            </h1>
-            <p class="text-xl text-gray-600">
-                Mais de 40 Métodos Essenciais para Manipulação de Texto Limpa e Eficiente.
-            </p>
-        </header>
+    <h1>📚 Métodos de String do Python com Exemplos de Código</h1>
 
-        <!-- INTRODUÇÃO -->
-        <section class="mb-10 p-6 bg-white rounded-xl shadow-lg border-l-4 border-python">
-            <h2 class="text-2xl font-bold mb-4 text-gray-800">1. Introdução: O Conceito de Imutabilidade</h2>
-            <p class="text-gray-700 mb-4">
-                Strings são sequências \textbf{imutáveis} de caracteres em Python. Isso significa que todo método de string que você usa não altera a string original, mas sim **retorna uma nova string** com o resultado da operação.
-            </p>
-            <div class="code-block">
-                <span class="text-blue-400">texto_original</span> <span class="text-white">=</span> <span class="text-green-400">"olá"</span><br>
-                <span class="text-blue-400">texto_modificado</span> <span class="text-white">=</span> <span class="text-blue-400">texto_original</span><span class="text-yellow-400">.upper()</span><br><br>
-                <span class="text-pink-400">print</span>(<span class="text-blue-400">texto_original</span>)  <span class="text-gray-500"># Saída: olá (original não muda)</span><br>
-                <span class="text-pink-400">print</span>(<span class="text-blue-400">texto_modificado</span>) <span class="text-gray-500"># Saída: OLÁ (nova string)</span>
-            </div>
-        </section>
+    <p>Uma referência completa dos métodos disponíveis para o tipo <code>str</code> em Python, incluindo um exemplo prático para cada um.</p>
 
-        <!-- GUIAS POR CATEGORIA -->
-        <div class="space-y-8">
-            <!-- 2. Formatação e Caixa -->
-            <div class="bg-indigo-50 border-t-8 border-indigo-500 p-6 rounded-xl shadow-xl">
-                <h2 class="text-2xl font-bold mb-4 text-indigo-800">2. Formatação e Mudança de Caixa (Case)</h2>
-                <p class="text-indigo-700 mb-4">Essenciais para padronizar e apresentar textos de forma consistente.</p>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-indigo-200">
-                        <thead class="bg-indigo-100">
-                            <tr>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-indigo-600 uppercase tracking-wider">Método</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-indigo-600 uppercase tracking-wider">Função</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-indigo-600 uppercase tracking-wider">Exemplo $\rightarrow$ Resultado</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`lower()`</td><td>Converte tudo para minúsculas.</td><td><span class="font-mono">"PYthon".lower()</span> $\rightarrow$ `'python'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`upper()`</td><td>Converte tudo para maiúsculas.</td><td><span class="font-mono">"Python".upper()</span> $\rightarrow$ `'PYTHON'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`capitalize()`</td><td>Primeira letra em maiúscula, o resto em minúscula.</td><td><span class="font-mono">"ola mundo".capitalize()</span> $\rightarrow$ `'Ola mundo'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`title()`</td><td>Primeira letra de *cada palavra* em maiúscula.</td><td><span class="font-mono">"guerra e paz".title()</span> $\rightarrow$ `'Guerra E Paz'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`casefold()`</td><td>Conversão agressiva para minúsculas (para buscas robustas).</td><td><span class="font-mono">"Straße".casefold()</span> $\rightarrow$ `'strasse'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-indigo-700">`swapcase()`</td><td>Inverte maiúsculas e minúsculas.</td><td><span class="font-mono">"Olá MUNDO".swapcase()</span> $\rightarrow$ `'oLÁ mundo'`</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <h2>🔠 Métodos de Maiúsculas e Minúsculas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>capitalize()</code></td>
+                <td>Retorna uma cópia da string com o primeiro caractere em maiúscula e o restante em minúscula.</td>
+                <td><pre>texto = "hello world"<br>resultado = texto.capitalize()<br># <span class="output">Resultado: 'Hello world'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>casefold()</code></td>
+                <td>Retorna uma versão da string em minúsculas (mais agressiva que <code>lower()</code> para comparações).</td>
+                <td><pre>texto = "Straße" <br>resultado = texto.casefold()<br># <span class="output">Resultado: 'strasse'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>lower()</code></td>
+                <td>Retorna uma cópia da string convertida para minúsculas.</td>
+                <td><pre>texto = "PYTHON É TOP"<br>resultado = texto.lower()<br># <span class="output">Resultado: 'python é top'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>upper()</code></td>
+                <td>Retorna uma cópia da string convertida para maiúsculas.</td>
+                <td><pre>texto = "python é top"<br>resultado = texto.upper()<br># <span class="output">Resultado: 'PYTHON É TOP'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>title()</code></td>
+                <td>Retorna uma string onde as primeiras letras de cada palavra estão em maiúsculas.</td>
+                <td><pre>texto = "como manipular textos"<br>resultado = texto.title()<br># <span class="output">Resultado: 'Como Manipular Textos'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>swapcase()</code></td>
+                <td>Inverte as caixas: maiúsculas viram minúsculas e vice-versa.</td>
+                <td><pre>texto = "PyThOn"<br>resultado = texto.swapcase()<br># <span class="output">Resultado: 'pYtHoN'</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
 
-            <!-- 3. Busca, Localização e Contagem -->
-            <div class="bg-green-50 border-t-8 border-green-500 p-6 rounded-xl shadow-xl">
-                <h2 class="text-2xl font-bold mb-4 text-green-800">3. Busca, Localização e Contagem</h2>
-                <p class="text-green-700 mb-4">Onde está o texto? Existe? Use estes métodos!</p>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-green-200">
-                        <thead class="bg-green-100">
-                            <tr>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-green-600 uppercase tracking-wider">Método</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-green-600 uppercase tracking-wider">Função</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-green-600 uppercase tracking-wider">Exemplo $\rightarrow$ Resultado</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`count(sub)`</td><td>Conta ocorrências.</td><td><span class="font-mono">"mamao".count('m')</span> $\rightarrow$ `2`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`find(sub)`</td><td>Retorna índice. $\mathbf{-1}$ se falhar.</td><td><span class="font-mono">"banana".find('an')</span> $\rightarrow$ `1`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`index(sub)`</td><td>Retorna índice. Levanta $\mathbf{ValueError}$ se falhar.</td><td><span class="font-mono">"banana".index('n')</span> $\rightarrow$ `2`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`rfind(sub)`</td><td>Índice da $\mathbf{última}$ ocorrência.</td><td><span class="font-mono">"banana".rfind('an')</span> $\rightarrow$ `3`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`startswith()`</td><td>Verifica se começa com.</td><td><span class="font-mono">"Arquivo.pdf".startswith('Arq')</span> $\rightarrow$ `True`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-green-700">`endswith()`</td><td>Verifica se termina com.</td><td><span class="font-mono">"Arquivo.pdf".endswith('.pdf')</span> $\rightarrow$ `True`</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <h2>🔎 Métodos de Busca e Contagem</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>count(sub)</code></td>
+                <td>Retorna o número de ocorrências de uma substring.</td>
+                <td><pre>texto = "banana"<br>resultado = texto.count("a")<br># <span class="output">Resultado: 3</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>find(sub)</code></td>
+                <td>Retorna o índice da primeira ocorrência da substring. Retorna <strong>-1</strong> se não encontrada.</td>
+                <td><pre>texto = "Python"<br>resultado = texto.find("th")<br># <span class="output">Resultado: 2</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>rfind(sub)</code></td>
+                <td>Retorna o índice da <strong>última</strong> ocorrência da substring. Retorna <strong>-1</strong> se não encontrada.</td>
+                <td><pre>texto = "abacaxi"<br>resultado = texto.rfind("a")<br># <span class="output">Resultado: 4</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>index(sub)</code></td>
+                <td>Semelhante a <code>find()</code>, mas levanta <code>ValueError</code> se não encontrar.</td>
+                <td><pre>texto = "Python"<br>try:<br>    resultado = texto.index("y")<br>    # <span class="output">Resultado: 1</span><br>except ValueError: pass</pre></td>
+            </tr>
+            <tr>
+                <td><code>startswith(prefix)</code></td>
+                <td>Retorna <code>True</code> se a string começar com o prefixo especificado.</td>
+                <td><pre>texto = "Olá, Mundo"<br>resultado = texto.startswith("Olá")<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>endswith(suffix)</code></td>
+                <td>Retorna <code>True</code> se a string terminar com o sufixo especificado.</td>
+                <td><pre>texto = "arquivo.py"<br>resultado = texto.endswith(".py")<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
 
-            <!-- 4. Limpeza, Remoção e Substituição -->
-            <div class="bg-red-50 border-t-8 border-red-500 p-6 rounded-xl shadow-xl">
-                <h2 class="text-2xl font-bold mb-4 text-red-800">4. Limpeza, Remoção e Substituição</h2>
-                <p class="text-red-700 mb-4">Trate dados de entrada, remova caracteres indesejados e substitua conteúdo.</p>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-red-200">
-                        <thead class="bg-red-100">
-                            <tr>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-red-600 uppercase tracking-wider">Método</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-red-600 uppercase tracking-wider">Função</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-red-600 uppercase tracking-wider">Exemplo $\rightarrow$ Resultado</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-red-700">`strip()`</td><td>Remove espaços (ou chars) do início e fim.</td><td><span class="font-mono">"  texto  ".strip()</span> $\rightarrow$ `'texto'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-red-700">`lstrip()`</td><td>Remove do lado esquerdo.</td><td><span class="font-mono">"###ID".lstrip('#')</span> $\rightarrow$ `'ID'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-red-700">`replace()`</td><td>Substitui $\mathbf{todas}$ as ocorrências.</td><td><span class="font-mono">"Cachorro".replace('rr', 'g')</span> $\rightarrow$ `'Cachogo'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-red-700">`removeprefix()`</td><td>Remove o prefixo se existir.</td><td><span class="font-mono">"http://site".removeprefix('http://')</span> $\rightarrow$ `'site'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-red-700">`removesuffix()`</td><td>Remove o sufixo se existir.</td><td><span class="font-mono">"imagem.png".removesuffix('.png')</span> $\rightarrow$ `'imagem'`</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <!-- 5. Divisão, União e Posicionamento -->
-            <div class="bg-yellow-50 border-t-8 border-yellow-500 p-6 rounded-xl shadow-xl">
-                <h2 class="text-2xl font-bold mb-4 text-yellow-800">5. Divisão, União e Posicionamento</h2>
-                <p class="text-yellow-700 mb-4">Transformação entre strings e listas, além de alinhamento.</p>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-yellow-200">
-                        <thead class="bg-yellow-100">
-                            <tr>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-yellow-600 uppercase tracking-wider">Método</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-yellow-600 uppercase tracking-wider">Função</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-yellow-600 uppercase tracking-wider">Exemplo $\rightarrow$ Resultado</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-yellow-700">`split(sep)`</td><td>Divide a string em uma $\mathbf{lista}$.</td><td><span class="font-mono">"a,b,c".split(',')</span> $\rightarrow$ `['a', 'b', 'c']`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-yellow-700">`join(iterable)`</td><td>Junta lista em $\mathbf{string}$ usando a string como separador.</td><td><span class="font-mono">"-".join(['1', '2'])</span> $\rightarrow$ `'1-2'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-yellow-700">`partition(sep)`</td><td>Divide em tupla: (antes, separador, depois).</td><td><span class="font-mono">"user:123".partition(':')</span> $\rightarrow$ `('user', ':', '123')`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-yellow-700">`center(w, c)`</td><td>Centraliza no comprimento $\mathbf{w}$.</td><td><span class="font-mono">"Olá".center(10, '*')</span> $\rightarrow$ `'***Olá****'`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-yellow-700">`zfill(w)`</td><td>Preenche à esquerda com zeros.</td><td><span class="font-mono">"10".zfill(4)</span> $\rightarrow$ `'0010'`</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+    <h2>✍️ Métodos de Modificação e Substituição</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>replace(old, new)</code></td>
+                <td>Substitui todas as ocorrências de uma substring por outra.</td>
+                <td><pre>texto = "Eu gosto de Java"<br>resultado = texto.replace("Java", "Python")<br># <span class="output">Resultado: 'Eu gosto de Python'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>strip()</code></td>
+                <td>Remove espaços em branco (ou caracteres especificados) do início e do fim da string.</td>
+                <td><pre>texto = "  olá mundo  "<br>resultado = texto.strip()<br># <span class="output">Resultado: 'olá mundo'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>lstrip()</code></td>
+                <td>Remove espaços em branco (ou caracteres) apenas do <strong>início</strong>.</td>
+                <td><pre>texto = "  olá mundo  "<br>resultado = texto.lstrip()<br># <span class="output">Resultado: 'olá mundo  '</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>rstrip()</code></td>
+                <td>Remove espaços em branco (ou caracteres) apenas do <strong>fim</strong>.</td>
+                <td><pre>texto = "  olá mundo  "<br>resultado = texto.rstrip()<br># <span class="output">Resultado: '  olá mundo'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>zfill(width)</code></td>
+                <td>Preenche com zeros à esquerda para atingir o comprimento total especificado.</td>
+                <td><pre>numero = "42"<br>resultado = numero.zfill(5)<br># <span class="output">Resultado: '00042'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>center(width)</code></td>
+                <td>Centraliza a string em um campo de largura específica.</td>
+                <td><pre>texto = "Python"<br>resultado = texto.center(10, "*")<br># <span class="output">Resultado: '**Python**'</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
 
-            <!-- 6. Métodos de Verificação (Booleanos) -->
-            <div class="bg-blue-50 border-t-8 border-blue-500 p-6 rounded-xl shadow-xl">
-                <h2 class="text-2xl font-bold mb-4 text-blue-800">6. Métodos de Verificação (Retorno Boolean)</h2>
-                <p class="text-blue-700 mb-4">Perfeitos para validação de dados de entrada (`True` ou `False`).</p>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-blue-200">
-                        <thead class="bg-blue-100">
-                            <tr>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Método</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Retorna True se...</th>
-                                <th class="px-3 py-3 text-left text-xs font-medium text-blue-600 uppercase tracking-wider">Exemplo $\rightarrow$ Resultado</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">`isalnum()`</td><td>Alfanumérico (a-z, 0-9).</td><td><span class="font-mono">"Python3".isalnum()</span> $\rightarrow$ `True`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">`isalpha()`</td><td>Apenas alfabético (letras).</td><td><span class="font-mono">"Python".isalpha()</span> $\rightarrow$ `True`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">`isdigit()`</td><td>Apenas dígitos.</td><td><span class="font-mono">"123".isdigit()</span> $\rightarrow$ `True`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">`isspace()`</td><td>Apenas espaços em branco.</td><td><span class="font-mono">"  ".isspace()</span> $\rightarrow$ `True`</td></tr>
-                            <tr><td class="px-3 py-2 whitespace-nowrap font-semibold text-blue-700">`isidentifier()`</td><td>Nome de variável/função válido.</td><td><span class="font-mono">"minha_funcao".isidentifier()</span> $\rightarrow$ `True`</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+    <h2>📏 Métodos de Divisão e União</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>split(sep)</code></td>
+                <td>Divide a string em uma <strong>lista</strong> de substrings usando um separador (espaço por padrão).</td>
+                <td><pre>texto = "maçã,banana,uva"<br>lista = texto.split(",")<br># <span class="output">Resultado: ['maçã', 'banana', 'uva']</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>rsplit(sep)</code></td>
+                <td>Semelhante a <code>split()</code>, mas começa a divisão do <strong>final</strong> da string.</td>
+                <td><pre>texto = "a b c d"<br>lista = texto.rsplit(" ", 1)<br># <span class="output">Resultado: ['a b c', 'd']</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>splitlines()</code></td>
+                <td>Divide a string em uma <strong>lista</strong> de linhas.</td>
+                <td><pre>texto = "Linha 1\nLinha 2"<br>lista = texto.splitlines()<br># <span class="output">Resultado: ['Linha 1', 'Linha 2']</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>join(iterable)</code></td>
+                <td>Concatena os elementos de um iterável (lista, tupla, etc.), usando a string original como separador.</td>
+                <td><pre>separador = " - "<br>lista = ["um", "dois", "três"]<br>resultado = separador.join(lista)<br># <span class="output">Resultado: 'um - dois - três'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>partition(sep)</code></td>
+                <td>Divide na <strong>primeira</strong> ocorrência do separador, retorna <code>(antes, separador, depois)</code>.</td>
+                <td><pre>texto = "nome:valor"<br>tupla = texto.partition(":")<br># <span class="output">Resultado: ('nome', ':', 'valor')</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
 
-        <!-- PRÓXIMOS PASSOS / CTA SECTION -->
-        <section class="mt-12 p-8 bg-gray-800 rounded-xl shadow-2xl text-center">
-            <h2 class="text-3xl font-extrabold text-white mb-4">Próximos Passos na Maestria do Python</h2>
-            <p class="text-gray-300 mb-6 max-w-2xl mx-auto">
-                Você dominou o básico! Agora, leve suas habilidades de manipulação de texto para o próximo nível:
-            </p>
-            <ul class="space-y-3 mb-8 text-left inline-block text-gray-200">
-                <li><strong class="text-yellow-400">1. F-Strings:</strong> Explore a sintaxe moderna e poderosa para formatação de strings.</li>
-                <li><strong class="text-yellow-400">2. Módulo `re`:</strong> Aprenda Expressões Regulares (Regex) para validações e extrações complexas.</li>
-            </ul>
-            <a href="#" onclick="alert('Funcionalidade de CTA simulada. Prossiga para o próximo tópico!'); return false;" class="inline-block px-8 py-3 text-lg font-bold rounded-full bg-green-500 text-white shadow-lg hover:bg-green-600 transition duration-300 transform hover:scale-105">
-                Continuar Aprendendo
-            </a>
-        </section>
+    <h2>❓ Métodos de Verificação (Is-Methods)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>isalnum()</code></td>
+                <td><code>True</code> se todos os caracteres forem letras ou números.</td>
+                <td><pre>texto = "Python3"<br>resultado = texto.isalnum()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>isalpha()</code></td>
+                <td><code>True</code> se todos os caracteres forem apenas letras.</td>
+                <td><pre>texto = "Python"<br>resultado = texto.isalpha()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>isdigit()</code></td>
+                <td><code>True</code> se todos os caracteres forem dígitos (0-9).</td>
+                <td><pre>texto = "12345"<br>resultado = texto.isdigit()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>isspace()</code></td>
+                <td><code>True</code> se todos os caracteres forem espaços em branco.</td>
+                <td><pre>texto = " \t\n "<br>resultado = texto.isspace()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>islower()</code></td>
+                <td><code>True</code> se todos os caracteres de caixa (letras) forem minúsculos.</td>
+                <td><pre>texto = "python min"<br>resultado = texto.islower()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>isupper()</code></td>
+                <td><code>True</code> se todos os caracteres de caixa (letras) forem maiúsculos.</td>
+                <td><pre>texto = "PYTHON MAX"<br>resultado = texto.isupper()<br># <span class="output">Resultado: True</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
 
-        <!-- FOOTER -->
-        <footer class="text-center mt-8 text-gray-500 text-sm">
-            Guia de Referência Rápida para a Comunidade Python.
-        </footer>
-    </div>
+    <h2>🏷️ Métodos de Formatação</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Método</th>
+                <th>Descrição</th>
+                <th>Exemplo de Código Python</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>format(*args, **kwargs)</code></td>
+                <td>Formata a string usando valores posicionais ou de palavra-chave.</td>
+                <td><pre>template = "Olá, meu nome é {} e tenho {} anos."<br>resultado = template.format("Ana", 30)<br># <span class="output">Resultado: 'Olá, meu nome é Ana e tenho 30 anos.'</span></pre></td>
+            </tr>
+            <tr>
+                <td><code>translate(table)</code></td>
+                <td>Mapeia e substitui caracteres usando uma tabela de tradução.</td>
+                <td><pre>tabela = str.maketrans("aei", "123")<br>texto = "python"<br>resultado = texto.translate(tabela)<br># <span class="output">Resultado: 'pyth1n'</span></pre></td>
+            </tr>
+        </tbody>
+    </table>
+
 </body>
 </html>
-
